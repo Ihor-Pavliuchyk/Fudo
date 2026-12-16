@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import {STORES} from './model';
+import styles from './catalog.module.css';
+export function StoreDirectory(){return <section className={`${styles.directory} site-container`} id="stores" aria-labelledby="catalog-stores-title"><span className={styles.kicker}>FUDO / КАТАЛОГ</span><h2 id="catalog-stores-title">Обери свій магазин</h2><p>Опубліковані ціни у шести мережах та окремий демонстраційний режим. Натисни на назву, щоб відкрити каталог.</p><div className={styles.storeGrid}>{STORES.map(s=><Link className={styles.storeLink} key={s.id} href={`/stores/${s.id}`}><span className={styles.brandMark} style={{background:s.color}} aria-hidden="true">{s.symbol}</span><span><strong>{s.name}</strong><small>Каталог →</small></span></Link>)}</div><Link className={styles.primary} href="/stores">Усі товари та порівняння →</Link></section>}
