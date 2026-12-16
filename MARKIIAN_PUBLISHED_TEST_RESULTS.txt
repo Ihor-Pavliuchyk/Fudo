@@ -1,0 +1,227 @@
+
+> fudo-team-merged-accounts@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:1439) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1439) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/fudo-real/fudo_full_upgrade/lib/fudo-group-order.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/fudo-real/fudo_full_upgrade/package.json.
+# Subtest: створення групи і 30-хвилинний дедлайн
+ok 1 - створення групи і 30-хвилинний дедлайн
+  ---
+  duration_ms: 2.547878
+  type: 'test'
+  ...
+# Subtest: учасники не дублюються, кількість обмежена
+ok 2 - учасники не дублюються, кількість обмежена
+  ---
+  duration_ms: 1.565718
+  type: 'test'
+  ...
+# Subtest: сума учасника: ціна їжі + 5 грн лише для неорганізатора
+ok 3 - сума учасника: ціна їжі + 5 грн лише для неорганізатора
+  ---
+  duration_ms: 0.893738
+  type: 'test'
+  ...
+# Subtest: не можна завершити збір з однією оплатою
+ok 4 - не можна завершити збір з однією оплатою
+  ---
+  duration_ms: 66.573519
+  type: 'test'
+  ...
+# Subtest: оплачений кошик заблокований від змін
+ok 5 - оплачений кошик заблокований від змін
+  ---
+  duration_ms: 1.236332
+  type: 'test'
+  ...
+# Subtest: повний сценарій: 2 оплати → отримання → завершення → бонус
+ok 6 - повний сценарій: 2 оплати → отримання → завершення → бонус
+  ---
+  duration_ms: 1.579784
+  type: 'test'
+  ...
+# Subtest: скасування повертає демо-оплати, бонус не нараховується
+ok 7 - скасування повертає демо-оплати, бонус не нараховується
+  ---
+  duration_ms: 1.036246
+  type: 'test'
+  ...
+# Subtest: після дедлайну нова оплата й додавання товарів заборонені
+ok 8 - після дедлайну нова оплата й додавання товарів заборонені
+  ---
+  duration_ms: 4.828967
+  type: 'test'
+  ...
+# (node:1440) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1440) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/fudo-real/fudo_full_upgrade/features/catalog/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/fudo-real/fudo_full_upgrade/package.json.
+# Subtest: 120 valid unique products, 20 per store, offline SVGs
+ok 9 - 120 valid unique products, 20 per store, offline SVGs
+  ---
+  duration_ms: 7.847318
+  type: 'test'
+  ...
+# Subtest: minimum discount, integer prices, store and asset path validation
+ok 10 - minimum discount, integer prices, store and asset path validation
+  ---
+  duration_ms: 0.381002
+  type: 'test'
+  ...
+# Subtest: Kyiv time includes winter and summer offsets
+ok 11 - Kyiv time includes winter and summer offsets
+  ---
+  duration_ms: 59.088823
+  type: 'test'
+  ...
+# Subtest: offer boundary, sold out precedence
+ok 12 - offer boundary, sold out precedence
+  ---
+  duration_ms: 0.25991
+  type: 'test'
+  ...
+# Subtest: search, budget, availability, favorites, discount and sort combine
+ok 13 - search, budget, availability, favorites, discount and sort combine
+  ---
+  duration_ms: 7.273937
+  type: 'test'
+  ...
+# Subtest: comparison matches template and orders prices
+ok 14 - comparison matches template and orders prices
+  ---
+  duration_ms: 0.314772
+  type: 'test'
+  ...
+# Subtest: cart quantity limits, expired offers, totals and removal
+ok 15 - cart quantity limits, expired offers, totals and removal
+  ---
+  duration_ms: 2.982292
+  type: 'test'
+  ...
+# Subtest: transfer validates same shop, active products, stock, TTL and duplicates
+ok 16 - transfer validates same shop, active products, stock, TTL and duplicates
+  ---
+  duration_ms: 4.722126
+  type: 'test'
+  ...
+# Subtest: group import is atomic, one store, existing paid basket locked
+ok 17 - group import is atomic, one store, existing paid basket locked
+  ---
+  duration_ms: 10.086816
+  type: 'test'
+  ...
+# Subtest: catalog group completes and records only paid simulated savings
+ok 18 - catalog group completes and records only paid simulated savings
+  ---
+  duration_ms: 6.282014
+  type: 'test'
+  ...
+# Subtest: new routes, links, API and optional schema present
+ok 19 - new routes, links, API and optional schema present
+  ---
+  duration_ms: 4.293961
+  type: 'test'
+  ...
+# Subtest: student bundle stays in one shop and budget, ended offers can be hidden
+ok 20 - student bundle stays in one shop and budget, ended offers can be hidden
+  ---
+  duration_ms: 0.922996
+  type: 'test'
+  ...
+# (node:1441) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1441) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/fudo-real/fudo_full_upgrade/features/catalog/published-model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/fudo-real/fudo_full_upgrade/package.json.
+# Subtest: published data covers 6 stores, has source and at least 20% arithmetic discount
+ok 21 - published data covers 6 stores, has source and at least 20% arithmetic discount
+  ---
+  duration_ms: 35.052473
+  type: 'test'
+  ...
+# Subtest: reject invalid date, duplicate ID, invented under-threshold discount and insecure URL
+ok 22 - reject invalid date, duplicate ID, invented under-threshold discount and insecure URL
+  ---
+  duration_ms: 0.982911
+  type: 'test'
+  ...
+# Subtest: published date and expiry logic does not fabricate live availability
+ok 23 - published date and expiry logic does not fabricate live availability
+  ---
+  duration_ms: 51.789662
+  type: 'test'
+  ...
+# Subtest: search and budget only return matching real records; expired records are excluded when requested
+ok 24 - search and budget only return matching real records; expired records are excluded when requested
+  ---
+  duration_ms: 0.865471
+  type: 'test'
+  ...
+# Subtest: The supplied Fudo logo is integrated in shared navigation
+ok 25 - The supplied Fudo logo is integrated in shared navigation
+  ---
+  duration_ms: 1.215484
+  type: 'test'
+  ...
+# Subtest: Reference-based homepage sections and filters link into team modules
+ok 26 - Reference-based homepage sections and filters link into team modules
+  ---
+  duration_ms: 1.999034
+  type: 'test'
+  ...
+# Subtest: The group orders page uses the shared header instead of duplicating nav
+ok 27 - The group orders page uses the shared header instead of duplicating nav
+  ---
+  duration_ms: 0.761717
+  type: 'test'
+  ...
+# Subtest: Homepage offers expose favorites, sorting, minimum discount and transparent detail disclosure
+ok 28 - Homepage offers expose favorites, sorting, minimum discount and transparent detail disclosure
+  ---
+  duration_ms: 0.400893
+  type: 'test'
+  ...
+# Subtest: Homepage reviews provide validated interactive rating and review submission
+ok 29 - Homepage reviews provide validated interactive rating and review submission
+  ---
+  duration_ms: 0.884429
+  type: 'test'
+  ...
+# Subtest: Review UI labels locally stored submissions honestly and marks seed reviews as examples
+ok 30 - Review UI labels locally stored submissions honestly and marks seed reviews as examples
+  ---
+  duration_ms: 0.420548
+  type: 'test'
+  ...
+# Subtest: key pages from both modules survive merge
+ok 31 - key pages from both modules survive merge
+  ---
+  duration_ms: 1.580009
+  type: 'test'
+  ...
+# Subtest: all local imports of merged account module resolve (generated Prisma is build output)
+ok 32 - all local imports of merged account module resolve (generated Prisma is build output)
+  ---
+  duration_ms: 10.234935
+  type: 'test'
+  ...
+# Subtest: shared navigation and FudoUser contract present
+ok 33 - shared navigation and FudoUser contract present
+  ---
+  duration_ms: 1.341981
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 518.459345

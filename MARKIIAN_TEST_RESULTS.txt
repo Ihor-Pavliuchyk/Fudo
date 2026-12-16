@@ -1,0 +1,198 @@
+
+> fudo-team-merged-accounts@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:892) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:892) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/fudo-work/fudo_full_upgrade/lib/fudo-group-order.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/fudo-work/fudo_full_upgrade/package.json.
+# Subtest: створення групи і 30-хвилинний дедлайн
+ok 1 - створення групи і 30-хвилинний дедлайн
+  ---
+  duration_ms: 16.177399
+  type: 'test'
+  ...
+# Subtest: учасники не дублюються, кількість обмежена
+ok 2 - учасники не дублюються, кількість обмежена
+  ---
+  duration_ms: 1.614493
+  type: 'test'
+  ...
+# Subtest: сума учасника: ціна їжі + 5 грн лише для неорганізатора
+ok 3 - сума учасника: ціна їжі + 5 грн лише для неорганізатора
+  ---
+  duration_ms: 1.070527
+  type: 'test'
+  ...
+# Subtest: не можна завершити збір з однією оплатою
+ok 4 - не можна завершити збір з однією оплатою
+  ---
+  duration_ms: 27.503125
+  type: 'test'
+  ...
+# Subtest: оплачений кошик заблокований від змін
+ok 5 - оплачений кошик заблокований від змін
+  ---
+  duration_ms: 0.862644
+  type: 'test'
+  ...
+# Subtest: повний сценарій: 2 оплати → отримання → завершення → бонус
+ok 6 - повний сценарій: 2 оплати → отримання → завершення → бонус
+  ---
+  duration_ms: 1.721084
+  type: 'test'
+  ...
+# Subtest: скасування повертає демо-оплати, бонус не нараховується
+ok 7 - скасування повертає демо-оплати, бонус не нараховується
+  ---
+  duration_ms: 1.496489
+  type: 'test'
+  ...
+# Subtest: після дедлайну нова оплата й додавання товарів заборонені
+ok 8 - після дедлайну нова оплата й додавання товарів заборонені
+  ---
+  duration_ms: 7.869583
+  type: 'test'
+  ...
+# (node:893) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:893) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/fudo-work/fudo_full_upgrade/features/catalog/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/fudo-work/fudo_full_upgrade/package.json.
+# Subtest: 120 valid unique products, 20 per store, offline SVGs
+ok 9 - 120 valid unique products, 20 per store, offline SVGs
+  ---
+  duration_ms: 3.285891
+  type: 'test'
+  ...
+# Subtest: minimum discount, integer prices, store and asset path validation
+ok 10 - minimum discount, integer prices, store and asset path validation
+  ---
+  duration_ms: 0.421286
+  type: 'test'
+  ...
+# Subtest: Kyiv time includes winter and summer offsets
+ok 11 - Kyiv time includes winter and summer offsets
+  ---
+  duration_ms: 17.673626
+  type: 'test'
+  ...
+# Subtest: offer boundary, sold out precedence
+ok 12 - offer boundary, sold out precedence
+  ---
+  duration_ms: 0.179636
+  type: 'test'
+  ...
+# Subtest: search, budget, availability, favorites, discount and sort combine
+ok 13 - search, budget, availability, favorites, discount and sort combine
+  ---
+  duration_ms: 3.731365
+  type: 'test'
+  ...
+# Subtest: comparison matches template and orders prices
+ok 14 - comparison matches template and orders prices
+  ---
+  duration_ms: 0.296713
+  type: 'test'
+  ...
+# Subtest: cart quantity limits, expired offers, totals and removal
+ok 15 - cart quantity limits, expired offers, totals and removal
+  ---
+  duration_ms: 3.699108
+  type: 'test'
+  ...
+# Subtest: transfer validates same shop, active products, stock, TTL and duplicates
+ok 16 - transfer validates same shop, active products, stock, TTL and duplicates
+  ---
+  duration_ms: 0.667809
+  type: 'test'
+  ...
+# Subtest: group import is atomic, one store, existing paid basket locked
+ok 17 - group import is atomic, one store, existing paid basket locked
+  ---
+  duration_ms: 5.093972
+  type: 'test'
+  ...
+# Subtest: catalog group completes and records only paid simulated savings
+ok 18 - catalog group completes and records only paid simulated savings
+  ---
+  duration_ms: 1.38557
+  type: 'test'
+  ...
+# Subtest: new routes, links, API and optional schema present
+ok 19 - new routes, links, API and optional schema present
+  ---
+  duration_ms: 0.641551
+  type: 'test'
+  ...
+# Subtest: student bundle stays in one shop and budget, ended offers can be hidden
+ok 20 - student bundle stays in one shop and budget, ended offers can be hidden
+  ---
+  duration_ms: 0.780506
+  type: 'test'
+  ...
+# Subtest: The supplied Fudo logo is integrated in shared navigation
+ok 21 - The supplied Fudo logo is integrated in shared navigation
+  ---
+  duration_ms: 2.161795
+  type: 'test'
+  ...
+# Subtest: Reference-based homepage sections and filters link into team modules
+ok 22 - Reference-based homepage sections and filters link into team modules
+  ---
+  duration_ms: 4.80374
+  type: 'test'
+  ...
+# Subtest: The group orders page uses the shared header instead of duplicating nav
+ok 23 - The group orders page uses the shared header instead of duplicating nav
+  ---
+  duration_ms: 1.04723
+  type: 'test'
+  ...
+# Subtest: Homepage offers expose favorites, sorting, minimum discount and transparent detail disclosure
+ok 24 - Homepage offers expose favorites, sorting, minimum discount and transparent detail disclosure
+  ---
+  duration_ms: 0.838002
+  type: 'test'
+  ...
+# Subtest: Homepage reviews provide validated interactive rating and review submission
+ok 25 - Homepage reviews provide validated interactive rating and review submission
+  ---
+  duration_ms: 1.864396
+  type: 'test'
+  ...
+# Subtest: Review UI labels locally stored submissions honestly and marks seed reviews as examples
+ok 26 - Review UI labels locally stored submissions honestly and marks seed reviews as examples
+  ---
+  duration_ms: 0.416157
+  type: 'test'
+  ...
+# Subtest: key pages from both modules survive merge
+ok 27 - key pages from both modules survive merge
+  ---
+  duration_ms: 1.486178
+  type: 'test'
+  ...
+# Subtest: all local imports of merged account module resolve (generated Prisma is build output)
+ok 28 - all local imports of merged account module resolve (generated Prisma is build output)
+  ---
+  duration_ms: 5.738774
+  type: 'test'
+  ...
+# Subtest: shared navigation and FudoUser contract present
+ok 29 - shared navigation and FudoUser contract present
+  ---
+  duration_ms: 0.573182
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 437.649972
