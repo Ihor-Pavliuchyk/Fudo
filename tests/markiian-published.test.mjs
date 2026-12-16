@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {validatePublishedFeed,publishedStatus,publishedDiscount,filterPublished,publishedAge,kyivDate} from '../features/catalog/published-model.ts';
+const data=validatePublishedFeed(JSON.parse(readFileSync(new URL('../data/catalog-published.json',import.meta.url),'utf8')));
+const sample=data[0];
+test('published data covers 6 stores, has source and at least 20% arithmetic discount',()=>{assert.equal(new Set(data.map(p=>p.storeId)).size,6);assert.ok(data.length>=47);for(const p of data){assert.ok(publishedDiscount(p)>=20);assert.ok(p.sourceUrl.startsWith('https://'));assert.ok(existsSync(new URL('../public'+p.illustration,import.meta.url)));}});
+test('reject invalid date, duplicate ID, invented under-threshold discount and insecure URL',()=>{for(const p of [{...sample,observedOn:'2026-02-30'},{...sample,priceKop:sample.oldPriceKop},{...sample,sourceUrl:'javascript:alert(1)'}])assert.throws(()=>validatePublishedFeed([p]));assert.throws(()=>validatePublishedFeed([sample,sample]));});
+test('published date and expiry logic does not fabricate live availability',()=>{assert.equal(publishedStatus({...sample,validUntil:'2026-12-15'},'2026-12-16'),'expired');assert.equal(publishedStatus({...sample,validUntil:null},'2026-12-16'),'unconfirmed');assert.equal(publishedStatus({...sample,validUntil:'2026-12-23'},'2026-12-16'),'published');assert.equal(publishedAge(sample,'2026-12-17'),1);assert.equal(kyivDate(new Date('2026-12-15T23:30:00Z')),'2026-12-16');});
+test('search and budget only return matching real records; expired records are excluded when requested',()=>{const f={query:'',category:'',budget:3000,minDiscount:20,includeExpired:false,sort:'price',today:'2026-12-16'};const rows=filterPublished(data,f);assert.ok(rows.length);assert.ok(rows.every(p=>p.priceKop<=3000&&publishedStatus(p,f.today)!=='expired'));assert.ok(rows.every((p,i)=>i===0||p.priceKop>=rows[i-1].priceKop));assert.ok(filterPublished(data,{...f,query:'премія',storeId:'silpo'}).length);});
