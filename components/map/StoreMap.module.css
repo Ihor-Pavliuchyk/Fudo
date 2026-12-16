@@ -1,0 +1,75 @@
+.mapExperience{display:grid;grid-template-columns:350px minmax(0,1fr);height:100%;background:#fff;color:#143c30;font:14px/1.45 Arial,sans-serif}
+.mapExperience *{box-sizing:border-box}
+.mapExperience :is(h2,h3,p){margin:0}
+.mapExperience h2{font-size:20px}
+.mapExperience h3{font-size:16px}
+.mapExperience button,.groupTools summary{cursor:pointer;font:inherit;font-weight:600}
+.mapExperience button{color:inherit;border:none;border-radius:12px;background:#edf5ef;padding:9px}
+.mapExperience button:disabled{opacity:.55;cursor:default}
+.mapExperience button:hover:not(:disabled){filter:brightness(.95)}
+.sidebar,.mapStage{min-height:0;min-width:0;display:flex;flex-direction:column}
+.sidebar{border-right:1px solid #dbe6df}
+.sidebarHeader,.mapTopBar,.listSection{padding:16px;border-bottom:1px solid #dbe6df}
+.sidebarTitleRow,.searchBox,.layerControls,.sectionHeading,.storeRow,.groupCardTop,.inviteRow,.shareCardHeading,.personRow,.mapTopBar,.mapTopActions,.mapLegend,.mapLegend span,.liveBadge,.mapRefresh,.layerActive,.layerButton,.popupActions,.groupForm,.iconButton{display:flex;align-items:center;gap:9px}
+.sidebarIcon,.shareIcon,.personAvatar,.groupAvatar,.storeRowLogo,.storeMarker,.personMarker,.clusterBrand,.clusterAvatar{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#d8f4df;border-radius:50%;font-weight:700}
+.sidebarEyebrow,.mapEyebrow,.popupEyebrow{color:#26754f;display:block;font-weight:800;font-size:10px;letter-spacing:.12em}
+.searchBox,.groupForm input{padding:10px;border:1px solid #d2e0d7;border-radius:11px;background:white;min-width:0}
+.searchBox{margin:14px 0 10px}
+.searchBox input,.groupForm input{flex:1;min-width:0;width:100%;font:inherit;color:inherit}
+.searchBox input{border:none}
+.layerControls button,.groupForm button{justify-content:center;flex:1;white-space:nowrap;font-size:13px}
+.mapExperience :is(.layerActive,.shareButton,.groupForm button){background:#196642;color:white}
+.sidebarContent{overflow:auto;flex:1;min-height:0}
+.sectionHeading,.mapTopBar,.inviteRow{justify-content:space-between}
+.sectionHeading{margin-bottom:10px}
+.iconButton,.mapRefresh{justify-content:center}
+.spinning{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mutedText,.emptyText,.shareHint,.mapAttributionNote,.popupMeta,.popupAddress,.sidebar small{color:#5c7167;font-size:12px;display:block}
+.resultList{max-height:245px;overflow:auto}
+.mapExperience .storeRow{width:100%;background:white;text-align:left;font-size:13px}
+.mapExperience .storeRowSelected{background:#e3f6e8}
+.storeRowLogo,.storeMarker,.clusterBrand{background:var(--marker-brand);color:#fff;position:relative}
+.storeRowLogo img,.storeLogo,.clusterBrand img{position:absolute;width:76%;height:76%;border-radius:50%;z-index:1;object-fit:contain}
+.storeRowText,.groupCardName{flex:1;min-width:0;overflow-wrap:anywhere}
+.rowChevron{font-size:20px}
+.groupList,.peopleList,.popupCard{display:grid;gap:9px}
+.groupCard,.groupTools,.shareCard,.authPrompt,.inlineNotice,.toast{padding:12px;border-radius:12px;background:#f1f7f1;overflow-wrap:anywhere;margin-top:10px}
+.inlineNotice{background:#fff3d7}
+.authPrompt a,.popupActions a{color:#146343;font-weight:bold}
+.inviteRow,.groupForm,.peopleList,.shareHint{margin-top:10px}
+.inviteRow code{letter-spacing:.07em}
+.groupForm{flex-wrap:wrap}
+.groupForm input{flex:1 1 110px}
+.mapExperience :is(.shareButton,.stopShareButton){width:100%;margin-top:10px}
+.mapExperience .stopShareButton{background:#ffe6df;color:#872d20}
+.toast{margin:10px;background:#153e30;color:white}
+.mapStage{position:relative;isolation:isolate}
+.mapTopBar strong{font-size:17px}
+.liveBadge{color:#226944;font-size:12px}
+.liveBadge span,.legendStore,.legendPerson{height:10px;width:10px;border-radius:50%;background:#248651}
+.legendPerson{background:#6351b6}
+.legendStore{background:#f58c1d}
+.mapViewport{position:relative;flex:1;min-height:0;isolation:isolate}
+.mapLegend,.mapAttributionNote{position:absolute;z-index:999;left:12px;pointer-events:none;background:#fffffff5;border-radius:10px;padding:7px 10px;box-shadow:0 2px 10px #142c241a;font-size:12px}
+.mapLegend{top:12px}
+.mapAttributionNote{bottom:28px;max-width:65%}
+.storeMarker,.personMarker,.storeCluster,.peopleCluster{height:100%;width:100%;border:3px solid white;box-shadow:0 3px 12px #102a2540}
+.personMarker,.personAvatar,.clusterAvatar{background:var(--avatar-color);color:white}
+.storeFallback{font-size:18px}
+.storeCluster,.peopleCluster,.avatarStack{display:flex;align-items:center;justify-content:center}
+.storeCluster,.peopleCluster{position:relative;background:#fff;border-radius:25px;color:#153e30}
+.clusterBrand,.clusterAvatar{width:25px;height:25px;border:1px solid white;margin:0 -5px}
+.storeCluster strong,.peopleCluster strong{position:absolute;bottom:-5px;right:-5px;padding:3px 7px;border-radius:20px;background:#153e30;color:white}
+.popupTitle{font-size:16px}
+.popupActions{flex-wrap:wrap}
+@media(max-width:850px){
+.mapExperience{display:flex;flex-direction:column;height:auto}
+.mapStage{order:-1;height:60vh;min-height:385px}
+.sidebar{border:0}
+.sidebarContent{overflow:visible}
+.mapAttributionNote{display:none}
+.mapLegend{font-size:11px}
+.mapTopBar{padding:12px}
+.liveBadge{display:none}
+}
