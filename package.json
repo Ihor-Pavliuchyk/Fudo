@@ -13,7 +13,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "db:seed:catalog": "node --experimental-strip-types scripts/seed-catalog.mjs",
-    "catalog:refresh": "node --experimental-strip-types scripts/refresh-published-catalog.mjs"
+    "catalog:refresh": "node --experimental-strip-types scripts/refresh-published-catalog.mjs",
+    "db:check:communities": "node --experimental-strip-types scripts/check-communities.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.0.0",

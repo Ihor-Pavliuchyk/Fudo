@@ -1,3 +1,7 @@
+# Fudo — Спільноти, етап 1
+
+Новий розділ `/communities`: постійні спільноти, одноразові набори, реальні акаунти, PostgreSQL, ролі та запрошення. Актуальні інструкції: [README_COMMUNITIES.md](README_COMMUNITIES.md), [COMMUNITIES_TEST_REPORT.md](COMMUNITIES_TEST_REPORT.md). Запуск через `START_FUDO.cmd`. Старі документи нижче описують попередні етапи і можуть не відповідати актуальному каталогу чи збереженню даних.
+
 # Оновлення PostgreSQL
 
 Для цієї версії див. [DATABASE_UA.md](DATABASE_UA.md) і START_FUDO.cmd. Нижче наведено попередню документацію.

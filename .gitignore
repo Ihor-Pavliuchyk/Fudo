@@ -6,3 +6,8 @@ node_modules
 .env.local
 .env.production
 generated/prisma
+.next*/
+!.env.example
+
+# Local database backups
+*.dump
