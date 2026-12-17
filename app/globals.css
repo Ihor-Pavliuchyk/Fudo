@@ -39,3 +39,6 @@ button, input {font: inherit}
 @media(max-width: 1020px){.site-nav-links {gap: 13px}.site-nav-links a {font-size: 12px}.site-nav {gap: 15px}.site-brand-logo {width: 116px}}
 @media(max-width: 790px){.site-nav-links,.site-account-link {display: none}.site-nav {justify-content: space-between; min-height: 65px}.site-nav-actions {margin-left: auto}.site-menu-toggle {display: grid}.site-brand-logo {width: 112px}.site-announcement-extra {display: none}}
 @media(max-width: 420px){.site-container {width: calc(100% - 28px)}.site-cart {min-width: 37px; padding: 0 11px}.site-cart span {display: none}.site-brand-logo {width: 104px}.site-nav-actions {gap: 7px}}
+
+/* Extra navigation item: switch to compact menu before links overflow. */
+@media(max-width: 1250px){.site-nav-links,.site-account-link {display:none}.site-nav {justify-content:space-between}.site-nav-actions {margin-left:auto}.site-menu-toggle {display:grid}}

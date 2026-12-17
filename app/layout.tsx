@@ -16,5 +16,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const user=await getFudoUser();
   const row=user?await db.fudoShoppingState.findUnique({where:{userId:user.id}}):null;
   const initial={owner:user?.id??'',version:row?.version??0,data:(row?.data??{}) as Record<string,unknown>};
-  return <html lang="uk"><body><ShoppingProvider key={initial.owner} initial={initial}><SiteHeader />{children}</ShoppingProvider></body></html>;
+  return <html lang="uk"><body><ShoppingProvider key={initial.owner} initial={initial}><SiteHeader signedIn={!!user} />{children}</ShoppingProvider></body></html>;
 }

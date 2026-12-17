@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, Search, ShoppingCart, Smile } from 'lucide-react';
-import { Offers } from '@/components/home/offers';
+import { OfferSwitcher } from '@/components/home/offer-switcher';
 import { StoreDirectory } from '@/features/catalog/store-directory';
 import { Reviews } from '@/components/home/reviews';
 import styles from './home.module.css';
@@ -40,8 +40,8 @@ export default function Home() {
     <section className={styles.offersSection} id="offers" aria-labelledby="offers-title">
       <div className="site-container">
         <div className={styles.sectionLabel}>Смачні знахідки поруч</div>
-        <div className={styles.titleRow}><div><h2 id="offers-title">Вигідне на сьогодні <span className={styles.orangeStar}>✳</span></h2><p>Обирай те, що смакує. Усі пропозиції нижче — демонстраційні приклади.</p></div><span className={styles.updateBadge}>✦ Демо-пропозиції</span></div>
-        <Offers />
+
+        <OfferSwitcher />
       </div>
     </section>
 
@@ -83,3 +83,4 @@ export default function Home() {
     <footer className={styles.footer}><div className="site-container"><div className={styles.footerColumns}><div className={styles.footerBrand}><Link href="/" aria-label="Fudo — на головну"><Image src="/brand/fudo-logo-footer.png" alt="fudo." width={1030} height={245}/></Link><p>Смачні рішення для щоденних покупок.<br/>Менше харчових відходів. Більше можливостей для студентів.</p><strong>Смачно. Вигідно. Без марнування.</strong></div><div><h3>Навігація</h3><Link href="/#offers">Пропозиції</Link><Link href="/#how-it-works">Як це працює</Link><Link href="/group-orders">Групові замовлення</Link><Link href="/#reviews">Відгуки</Link></div><div><h3>Можливості</h3><Link href="/maps">Карта магазинів ↗</Link><Link href="/settings">Налаштування</Link><Link href="/register">Для користувачів</Link></div><div><h3>Про проєкт</h3><p>Fudo — навчальний стартап команди студентів Львівської політехніки.</p><Link href="/settings/about">Про нас</Link><Link href="/settings/about/privacy">Політика конфіденційності</Link></div></div><div className={styles.footerBottom}><span>© {new Date().getFullYear()} fudo. Усі права захищено.</span><span>Створено з турботою про їжу 🌿</span></div></div></footer>
   </main>;
 }
+

@@ -40,7 +40,7 @@
 .floatSuccess small {color: #8b988b; font-size: 8px}
 .offersSection {background: #f3f8f1; padding: 82px 0 95px; scroll-margin-top: 80px}
 .sectionLabel {color: #218747; text-transform: uppercase; font-weight: 850; font-size: 11px; letter-spacing: .15em; margin-bottom: 14px}
-.titleRow {display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 26px}
+.titleRow {display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 26px}
 .titleRow h2,.centerHeading h2 {font-size: clamp(28px,3.15vw,43px); letter-spacing: -.05em; line-height: 1.1; margin: 0 0 12px}
 .titleRow p, .centerHeading p {font-size: 14px; color: #7f8f80; line-height: 1.6; margin: 0}
 .orangeStar {color: #ffa826; font-size: .75em}
