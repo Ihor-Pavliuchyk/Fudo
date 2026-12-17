@@ -180,25 +180,14 @@ function personIcon(person: MapPerson): L.DivIcon {
 }
 
 function storeClusterIcon(items: Store[]): L.DivIcon {
-  const cacheKey = `${items.length}:${[...new Set(items.map((item) => item.brand))].sort().join('|')}`;
+  const cacheKey = String(items.length);
   const cached = storeClusterIconCache.get(cacheKey);
   if (cached) return cached;
-  const brands = [...new Set(items.map((item) => item.brand))].slice(0, 3);
-  const brandDots = brands
-    .map((brand) => {
-      const meta = BRAND_META[brand];
-      return `<span class="${styles.clusterBrand}" style="--marker-brand:${meta.color}">
-        <img src="${meta.logo}" alt="" referrerpolicy="no-referrer" />
-        <b>${escapeHtml(meta.fallback)}</b>
-      </span>`;
-    })
-    .join('');
-
   const icon = L.divIcon({
     className: 'fudo-leaflet-icon',
-    html: `<span class="${styles.storeCluster}">${brandDots}<strong>${items.length}</strong></span>`,
-    iconSize: [72, 54],
-    iconAnchor: [36, 27],
+    html: `<span class="${styles.storeCluster}" title="Магазинів: ${items.length}">${items.length}</span>`,
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
   });
   storeClusterIconCache.set(cacheKey, icon);
   return icon;
@@ -307,7 +296,7 @@ function MapCanvas({
   const storeClusters = useMemo(
     () =>
       showStores
-        ? clusterPoints(stores, map, viewport.bounds, viewport.zoom, 15, 78)
+        ? clusterPoints(stores, map, viewport.bounds, viewport.zoom, 15, 86)
         : [],
     [map, showStores, stores, viewport],
   );
@@ -450,7 +439,9 @@ export default function StoreMap({ brand }: { brand: string }) {
   const [query, setQuery] = useState('');
   const [selectedStore, setSelectedStore] = useState<Store | null>(null);
   const [showStores, setShowStores] = useState(true);
-  const [showPeople, setShowPeople] = useState(true);
+  // Stage 1: preserve legacy map code, but disable user-location sharing and independent map groups.
+  const legacySocialEnabled = false;
+  const [showPeople, setShowPeople] = useState(false);
   const [storesLoading, setStoresLoading] = useState(true);
   const [socialLoading, setSocialLoading] = useState(true);
   const [storeNotice, setStoreNotice] = useState('');
@@ -589,8 +580,8 @@ export default function StoreMap({ brand }: { brand: string }) {
 
   useEffect(() => {
     void loadStores();
-    void loadSocial();
-  }, [loadSocial, loadStores]);
+    if (legacySocialEnabled) void loadSocial();
+  }, [loadSocial, loadStores, legacySocialEnabled]);
 
   useEffect(() => {
     if (!sharing) return;
@@ -767,7 +758,7 @@ export default function StoreMap({ brand }: { brand: string }) {
   };
 
   const showStoresOnMap = showStores;
-  const showPeopleOnMap = showPeople && !authRequired;
+  const showPeopleOnMap = legacySocialEnabled && showPeople && !authRequired;
 
   return (
     <section className={styles.mapExperience} aria-label="Інтерактивна карта Fudo">
@@ -782,7 +773,7 @@ export default function StoreMap({ brand }: { brand: string }) {
               <h2>Місто поруч</h2>
             </div>
           </div>
-          <p>Магазини, друзі та твої групи на одній карті.</p>
+          <p>Знайди магазини поблизу. Спільноти та набори — в окремому розділі.</p>
         </div>
 
         <label className={styles.searchBox}>
@@ -790,8 +781,8 @@ export default function StoreMap({ brand }: { brand: string }) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Пошук магазину або групи"
-            aria-label="Пошук магазину або учасника групи"
+            placeholder="Пошук магазину"
+            aria-label="Пошук магазину"
           />
           {query && (
             <button
@@ -815,7 +806,7 @@ export default function StoreMap({ brand }: { brand: string }) {
             Магазини
             <span>{filteredStores.length}</span>
           </button>
-          <button
+          {legacySocialEnabled && <button
             type="button"
             aria-pressed={showPeople}
             className={showPeople ? styles.layerActive : styles.layerButton}
@@ -824,7 +815,7 @@ export default function StoreMap({ brand }: { brand: string }) {
             <Users size={15} />
             Люди
             <span>{filteredPeople.length}</span>
-          </button>
+          </button>}
         </div>
 
         <div className={styles.sidebarContent}>
@@ -899,7 +890,7 @@ export default function StoreMap({ brand }: { brand: string }) {
             </section>
           )}
 
-          {showPeople && (
+          {legacySocialEnabled && showPeople && (
             <section className={styles.listSection}>
               <div className={styles.sectionHeading}>
                 <h3>Люди та групи</h3>
@@ -1101,14 +1092,14 @@ export default function StoreMap({ brand }: { brand: string }) {
           <div className={styles.mapTopActions}>
             <span className={styles.liveBadge}>
               <span />
-              {people.length ? `${people.length} у групах` : 'Соціальна карта'}
+              Магазини
             </span>
             <button
               type="button"
               className={styles.mapRefresh}
               onClick={() => {
                 void loadStores();
-                void loadSocial();
+                if (legacySocialEnabled) void loadSocial();
               }}
               title="Оновити карту"
               aria-label="Оновити карту"
@@ -1145,10 +1136,10 @@ export default function StoreMap({ brand }: { brand: string }) {
           </MapContainer>
           <div className={styles.mapLegend}>
             <span><i className={styles.legendStore} /> Магазини</span>
-            <span><i className={styles.legendPerson} /> Учасники груп</span>
+            
           </div>
           <div className={styles.mapAttributionNote}>
-            Люди відображаються лише після добровільного ввімкнення поширення.
+            <Link href="/communities">Перейти до спільнот і відкритих наборів →</Link>
           </div>
         </div>
       </div>

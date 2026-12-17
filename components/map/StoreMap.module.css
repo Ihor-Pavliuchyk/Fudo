@@ -73,3 +73,7 @@
 .mapTopBar{padding:12px}
 .liveBadge{display:none}
 }
+
+/* Multi-store clusters: quiet, compact count markers; single-store logos stay intact. */
+.storeCluster{box-sizing:border-box;width:30px;height:30px;border-radius:50%;background:rgba(39,113,74,.78);border:1px solid rgba(255,255,255,.72);box-shadow:0 1px 4px #102a2520;color:#fff;font-size:12px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;transition:background .15s ease}
+.storeCluster:hover,.storeCluster:focus-visible{background:#21643e}
