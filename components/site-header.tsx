@@ -1,5 +1,6 @@
 'use client';
 
+import {useBasket} from '@/features/catalog/cart-client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -9,13 +10,15 @@ const items = [
   { href: '/#offers', label: 'Пропозиції' },
   { href: '/stores', label: 'Магазини' },
   { href: '/#how-it-works', label: 'Як це працює' },
+  { href: '/communities', label: 'Спільноти' },
   { href: '/group-orders', label: 'Групові замовлення' },
   { href: '/orders', label: 'Мої замовлення' },
   { href: '/#reviews', label: 'Відгуки' },
   { href: '/maps', label: 'Карта ↗' },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({signedIn}: {signedIn: boolean}) {
+  const {count}=useBasket();
   const [open, setOpen] = useState(false);
   function close() { setOpen(false); }
   return <>
@@ -29,9 +32,9 @@ export function SiteHeader() {
           {items.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </div>
         <div className="site-nav-actions">
-          <Link className="site-account-link" href="/login">Увійти</Link>
+          {!signedIn && <Link className="site-account-link" href="/login">Увійти</Link>}
           <Link className="site-settings-link" href="/settings" aria-label="Налаштування акаунта" title="Налаштування"><Settings2 size={18} /></Link>
-          <Link className="site-cart" href="/stores#catalog-cart-title"><ShoppingBag size={17} aria-hidden="true" /> <span>Кошик</span></Link>
+          <Link className="site-cart" aria-label={"Кошик, товарів "+count} href="/cart"><ShoppingBag size={17} aria-hidden="true" /> <span>Кошик</span> <b aria-live="polite">{count}</b></Link>
           <button className="site-menu-toggle" type="button" aria-expanded={open} aria-controls="site-mobile-menu" aria-label={open ? 'Закрити меню' : 'Відкрити меню'} onClick={() => setOpen(v => !v)}>
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -39,7 +42,7 @@ export function SiteHeader() {
       </nav>
       {open && <div className="site-mobile-menu" id="site-mobile-menu"><nav aria-label="Мобільна навігація">
         {items.map(item => <Link href={item.href} key={item.href} onClick={close}>{item.label}</Link>)}
-        <Link href="/login" onClick={close}>Увійти / Реєстрація</Link>
+        {!signedIn && <Link href="/login" onClick={close}>Увійти / Реєстрація</Link>}
         <Link href="/settings" onClick={close}>⚙ Налаштування</Link>
       </nav></div>}
     </header>
