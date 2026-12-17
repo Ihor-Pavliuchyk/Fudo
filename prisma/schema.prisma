@@ -10,6 +10,9 @@ datasource db {
 // Prefix Fudo models to reduce migration/name collisions when merged with team code.
 // This is the shared identity: group orders should reference FudoUser.id.
 model FudoUser {
+  ownedCommunities FudoCommunity[] @relation("CommunityOwner")
+  communityMemberships FudoCommunityMember[]
+  communityInvitations FudoCommunityInvitation[]
   ownedMapGroups FudoMapGroup[]
   mapMemberships FudoMapMember[]
   shopping FudoShoppingState?
@@ -145,4 +148,75 @@ model FudoMapMember {
   @@id([groupId, userId])
   @@index([userId])
   @@index([expiresAt])
+}
+
+// Shared recruitment, separate from private legacy order simulation snapshots.
+enum FudoCommunityKind {
+  PERMANENT
+  TEMPORARY
+}
+enum FudoCommunityVisibility {
+  PUBLIC
+  PRIVATE
+}
+enum FudoCommunityRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+enum FudoCommunityStatus {
+  OPEN
+  LOCKED
+  CANCELLED
+  ARCHIVED
+}
+model FudoCommunity {
+  id String @id @default(cuid())
+  name String
+  description String @default("")
+  category String
+  avatar String @default("users")
+  kind FudoCommunityKind
+  visibility FudoCommunityVisibility
+  status FudoCommunityStatus @default(OPEN)
+  ownerId String
+  owner FudoUser @relation("CommunityOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  parentId String?
+  parent FudoCommunity? @relation("CommunityRecruitments", fields: [parentId], references: [id], onDelete: Restrict)
+  recruitments FudoCommunity[] @relation("CommunityRecruitments")
+  dormitoryKey String? @unique
+  storeId String?
+  deadlineAt DateTime?
+  maxMembers Int?
+  allowMemberRecruitments Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  archivedAt DateTime?
+  members FudoCommunityMember[]
+  invitations FudoCommunityInvitation[]
+  @@index([visibility, status, kind])
+  @@index([parentId, status])
+  @@index([ownerId])
+}
+model FudoCommunityMember {
+  communityId String
+  community FudoCommunity @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  userId String
+  user FudoUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role FudoCommunityRole @default(MEMBER)
+  joinedAt DateTime @default(now())
+  @@id([communityId, userId])
+  @@index([userId])
+}
+model FudoCommunityInvitation {
+  id String @id @default(cuid())
+  communityId String
+  community FudoCommunity @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  creatorId String
+  creator FudoUser @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  tokenHash String @unique
+  expiresAt DateTime
+  usedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([communityId, expiresAt])
 }
