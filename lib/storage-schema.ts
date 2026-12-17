@@ -24,6 +24,7 @@ export const changes=z.object({
   'fudo:catalog:cart:v2':z.record(z.string().regex(/^[a-z0-9-]{1,160}$/),z.number().int().min(1).max(5)).optional(),
   'fudo:catalog:handoff:v1':z.custom<CatalogTransfer>(v=>validTransfer(v)).nullable().optional(),
   'fudo:catalog:favorites:v2':favorites.optional(),
+  'fudo:published:cart:v1':z.record(z.string().regex(/^[a-z0-9]+-real-[a-z0-9-]{1,100}$/),z.number().int().min(1).max(99)).optional(),
   'fudo:published:favorites:v1':favorites.optional(),
   'fudo-home-favorites':favorites.optional(),
   'fudo-home-reviews-v1':z.array(z.object({id,name:z.string().min(2).max(40),
