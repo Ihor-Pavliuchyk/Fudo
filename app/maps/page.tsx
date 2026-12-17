@@ -18,7 +18,7 @@ export default function MapsPage() {
       <div className={styles.heading}>
         <span className={styles.eyebrow}>Fudo · Карти</span>
         <h1>Магазини на карті</h1>
-        <p>Шукай магазини Львова за назвою або адресою. Створюй групи та ділися приблизною локацією на 15 хвилин.</p>
+        <p>Шукай магазини Львова за назвою або адресою. Спільноти та відкриті набори доступні в окремому розділі.</p>
       </div>
       <div className={styles.filters} aria-label="Фільтр за мережею">
         {brands.map((item) => (
